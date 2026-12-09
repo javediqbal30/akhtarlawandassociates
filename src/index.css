@@ -1,0 +1,107 @@
+/* Inter Tight is loaded via <link> in index.html (with preconnect) for faster first paint */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { scroll-behavior: smooth; }
+
+html, body { background-color: #F6F7FB; }
+
+::selection { background: #D4AF37; color: #040B1F; }
+
+body {
+  font-family: 'Inter Tight', sans-serif;
+}
+
+.font-display { font-family: 'Inter Tight', sans-serif; }
+.font-mono { font-family: 'Inter Tight', sans-serif; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #F6F7FB; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #0A2A78, #1F46B0); border-radius: 8px; }
+
+/* ---------- Brand surfaces ---------- */
+
+/* Dark navy surface with a royal-blue glow (top right) and a faint gold
+   warmth (bottom left). Used for heroes, CTA band and footer. */
+.bg-brand {
+  background-color: #040B1F;
+  background-image:
+    radial-gradient(55% 70% at 88% 0%, rgba(31, 70, 176, 0.55) 0%, transparent 62%),
+    radial-gradient(45% 60% at 0% 100%, rgba(212, 175, 55, 0.12) 0%, transparent 60%),
+    linear-gradient(160deg, #040B1F 0%, #071A50 55%, #0A2A78 100%);
+}
+
+/* Same surface, but only the top of a page (behind the navbar + page hero). */
+.bg-brand-top {
+  background-color: #040B1F;
+  background-image:
+    radial-gradient(50% 420px at 85% 0%, rgba(31, 70, 176, 0.55) 0%, transparent 70%),
+    radial-gradient(40% 320px at 0% 520px, rgba(212, 175, 55, 0.10) 0%, transparent 70%),
+    linear-gradient(170deg, #040B1F 0%, #071A50 60%, #0A2A78 100%);
+  background-size: 100% 100%, 100% 100%, 100% 620px;
+  background-repeat: no-repeat;
+}
+
+/* Primary call-to-action: gold gradient with a soft sheen on hover. */
+.btn-gold {
+  background-image: linear-gradient(110deg, #B38A1F 0%, #D4AF37 25%, #F3DC8E 50%, #D4AF37 75%, #B38A1F 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  color: #040B1F;
+  box-shadow: 0 10px 30px -12px rgba(212, 175, 55, 0.6);
+  transition: background-position 0.6s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.btn-gold:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 14px 34px -10px rgba(212, 175, 55, 0.75);
+  transform: translateY(-1px);
+}
+
+/* Gold gradient text for highlighted words in headings. */
+.text-gold-gradient {
+  background-image: linear-gradient(120deg, #F3DC8E 0%, #D4AF37 45%, #E9C766 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em; /* keeps italic glyphs from being clipped */
+}
+
+/* Thin gold rule used under section eyebrows and in cards. */
+.gold-rule {
+  height: 2px;
+  background-image: linear-gradient(90deg, #D4AF37, rgba(212, 175, 55, 0));
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px currentColor;
+  color: transparent;
+}
+
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 100%; height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s ease;
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.reduce-motion {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
