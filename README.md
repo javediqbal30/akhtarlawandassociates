@@ -41,9 +41,14 @@ The first visit to `/studio` on a new domain also offers to add the origin for y
 ## Hosting
 
 This is a single-page app, so every path must fall back to `index.html`
-(otherwise refreshing `/blog/...` or `/studio` gives a 404). Ready-made
-configs are included for Netlify (`public/_redirects`), Vercel
-(`vercel.json`) and Apache/cPanel (`public/.htaccess`).
+(otherwise refreshing `/blog/...` or `/studio` gives a 404).
+
+The live site is deployed on Cloudflare Workers: `npx wrangler deploy` reads
+`wrangler.jsonc`, runs `npm run build` and serves `dist/` with
+single-page-app fallback. Do not add a `public/_redirects` file with a
+`/* /index.html 200` rule: Cloudflare rejects it as an infinite loop.
+Configs are also included for Vercel (`vercel.json`) and Apache/cPanel
+(`public/.htaccess`).
 
 New posts show on the site within about a minute of publishing. Rebuild and
 redeploy to refresh `sitemap.xml` with new post URLs.
