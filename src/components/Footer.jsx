@@ -1,6 +1,16 @@
 import { Link } from 'react-router-dom';
 import { FiInstagram, FiMail, FiPhoneCall, FiArrowUpRight } from 'react-icons/fi';
 import logo from '../assets/logo-white.png';
+import { CALCULATORS_PATH, calculatorBySlug, calculatorPath } from '../data/calculators';
+
+const footerCalculators = [
+  'salary-tax-calculator',
+  'freelancer-tax-calculator',
+  'property-purchase-tax-calculator',
+  'capital-gains-tax-property-calculator',
+  'sales-tax-calculator',
+  'filer-vs-non-filer-tax-calculator',
+].map((slug) => calculatorBySlug[slug]);
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -8,7 +18,7 @@ export default function Footer() {
     <footer className="bg-brand text-paper pt-20 pb-8 relative overflow-hidden">
       <div className="absolute inset-0 bg-noise pointer-events-none" />
       <div className="max-w-7xl mx-auto px-5 md:px-8 relative">
-        <div className="grid md:grid-cols-[1.3fr_1fr_1fr_1fr] gap-12 pb-14 border-b border-white/10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.1fr_1fr] gap-12 pb-14 border-b border-white/10">
           <div>
             <Link to="/" className="inline-block mb-5" aria-label="Akhtar Law & Associates, home">
               <img src={logo} alt="Akhtar Law & Associates" width="1120" height="180" loading="lazy" decoding="async" className="h-12 md:h-14 w-auto" />
@@ -23,7 +33,7 @@ export default function Footer() {
           <div>
             <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-sage mb-4">Navigate</h2>
             <ul className="space-y-2.5 text-sm">
-              {[['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/insights', 'Insights'], ['/blog', 'Blog'], ['/contact', 'Contact']].map(([to, label]) => (
+              {[['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], [CALCULATORS_PATH, 'Calculators'], ['/insights', 'Insights'], ['/blog', 'Blog'], ['/contact', 'Contact']].map(([to, label]) => (
                 <li key={to}><Link to={to} className="link-underline hover:text-lime transition-colors">{label}</Link></li>
               ))}
             </ul>
@@ -37,6 +47,24 @@ export default function Footer() {
               <li>Business Registration</li>
               <li>SECP Company Registration</li>
               <li>Freelancer &amp; IT Export</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-sage mb-4">Tax Calculators</h2>
+            <ul className="space-y-2.5 text-sm">
+              {footerCalculators.map((c) => (
+                <li key={c.slug}>
+                  <Link to={calculatorPath(c.slug)} className="link-underline text-paper/85 hover:text-lime transition-colors">
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-1">
+                <Link to={CALCULATORS_PATH} className="inline-flex items-center gap-1 text-lime font-mono text-xs uppercase tracking-wide group">
+                  All calculators <FiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </Link>
+              </li>
             </ul>
           </div>
 

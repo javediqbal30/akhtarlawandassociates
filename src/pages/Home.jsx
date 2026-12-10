@@ -24,7 +24,8 @@ import StatCounter from "../components/StatCounter";
 import FAQAccordion from "../components/FAQAccordion";
 import CTASection from "../components/CTASection";
 import ClientInfoChecklist from "../components/ClientInfoChecklist";
-import ServiceCalculators from "../components/ServiceCalculators";
+import CalculatorCard from "../components/calculators/CalculatorCard";
+import { CALCULATORS_PATH, calculators, calculatorBySlug } from "../data/calculators";
 import services from "../data/services";
 import hero from "../assets/hero.png";
 
@@ -236,6 +237,43 @@ export default function Home() {
         </div>
       </section>
 
+      {/* TAX CALCULATORS */}
+      <section className="bg-white py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-5 md:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <Eyebrow>Free tools</Eyebrow>
+              <h2 className="font-display text-3xl md:text-5xl font-semibold text-ink">
+                Tax calculators for 2026-27
+              </h2>
+              <p className="mt-4 text-stone leading-relaxed">
+                Work out your salary tax, property tax, freelancer tax and more in seconds,
+                using the rates from the Finance Act 2026.
+              </p>
+            </div>
+            <Link
+              to={CALCULATORS_PATH}
+              className="inline-flex items-center gap-2 text-forest font-mono text-sm uppercase tracking-wide group w-fit"
+            >
+              See all {calculators.length} calculators
+              <FiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              "salary-tax-calculator",
+              "budget-2026-27-salary-tax-comparison",
+              "freelancer-tax-calculator",
+              "property-purchase-tax-calculator",
+              "capital-gains-tax-property-calculator",
+              "filer-vs-non-filer-tax-calculator",
+            ].map((slug) => (
+              <CalculatorCard key={slug} calc={calculatorBySlug[slug]} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* HOW IT WORKS */}
       <section className="bg-forest/5 py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-5 md:px-8">
@@ -257,7 +295,6 @@ export default function Home() {
       <section className="bg-white py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-5 md:px-8 space-y-8">
           <ClientInfoChecklist />
-          {/* <ServiceCalculators /> */}
         </div>
       </section>
 

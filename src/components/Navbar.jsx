@@ -1,16 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiX, FiChevronDown } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { getWhatsAppHref } from "../utils/whatsapp";
 import logoWhite from "../assets/logo-white.png";
 import logoNavy from "../assets/logo-navy.png";
+import CalculatorsMegaMenu from "./calculators/CalculatorsMegaMenu";
+import {
+  CALCULATORS_PATH,
+  calculatorCategories,
+  calculatorPath,
+  calculatorsInCategory,
+} from "../data/calculators";
 
 const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
+  { to: CALCULATORS_PATH, label: "Calculators", mega: true },
   { to: "/insights", label: "Insights" },
   { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
@@ -19,7 +27,33 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [mobileCalcOpen, setMobileCalcOpen] = useState(false);
+  const closeTimer = useRef(null);
   const location = useLocation();
+
+  const openMega = () => {
+    clearTimeout(closeTimer.current);
+    setMegaOpen(true);
+  };
+  const closeMegaSoon = () => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setMegaOpen(false), 180);
+  };
+  const closeMega = () => {
+    clearTimeout(closeTimer.current);
+    setMegaOpen(false);
+  };
+
+  // Escape closes the calculators menu.
+  useEffect(() => {
+    if (!megaOpen) return undefined;
+    const onKey = (e) => e.key === "Escape" && setMegaOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [megaOpen]);
+
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -34,6 +68,8 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false);
+    setMegaOpen(false);
+    setMobileCalcOpen(false);
   }, [location.pathname]);
 
   return (
@@ -72,21 +108,56 @@ export default function Navbar() {
 
         {/* center pill: navy gradient with a fine gold stroke */}
         <div className="hidden lg:flex items-center gap-0.5 bg-navy-gradient border border-lime/40 rounded-full px-1.5 py-1.5 shadow-navy">
-          {links.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              className={({ isActive }) =>
-                `font-mono text-[12.5px] tracking-wide uppercase px-3 xl:px-4 py-2 rounded-full transition-colors ${
-                  isActive
-                    ? "bg-gold-gradient text-ink font-semibold"
-                    : "text-paper/90 hover:text-lime"
-                }`
-              }
-            >
-              {l.label}
-            </NavLink>
-          ))}
+          {links.map((l) =>
+            l.mega ? (
+              <div
+                key={l.to}
+                className="relative"
+                onMouseEnter={openMega}
+                onMouseLeave={closeMegaSoon}
+                onFocus={openMega}
+                onBlur={closeMegaSoon}
+              >
+                <NavLink
+                  to={l.to}
+                  aria-haspopup="true"
+                  aria-expanded={megaOpen}
+                  aria-controls="calculators-menu"
+                  onClick={closeMega}
+                  className={({ isActive }) =>
+                    `inline-flex items-center gap-1 font-mono text-[12.5px] tracking-wide uppercase px-2.5 xl:px-4 py-2 rounded-full transition-colors ${
+                      isActive
+                        ? "bg-gold-gradient text-ink font-semibold"
+                        : megaOpen
+                          ? "text-lime"
+                          : "text-paper/90 hover:text-lime"
+                    }`
+                  }
+                >
+                  {l.label}
+                  <FiChevronDown
+                    size={13}
+                    className={`transition-transform duration-300 ${megaOpen ? "rotate-180" : ""}`}
+                    aria-hidden="true"
+                  />
+                </NavLink>
+              </div>
+            ) : (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                className={({ isActive }) =>
+                  `font-mono text-[12.5px] tracking-wide uppercase px-2.5 xl:px-4 py-2 rounded-full transition-colors ${
+                    isActive
+                      ? "bg-gold-gradient text-ink font-semibold"
+                      : "text-paper/90 hover:text-lime"
+                  }`
+                }
+              >
+                {l.label}
+              </NavLink>
+            ),
+          )}
         </div>
 
         {/* CTA at the end of the bar */}
@@ -122,6 +193,17 @@ export default function Navbar() {
       </nav>
 
       <AnimatePresence>
+        {megaOpen && (
+          <CalculatorsMegaMenu
+            id="calculators-menu"
+            onMouseEnter={openMega}
+            onMouseLeave={closeMegaSoon}
+            onNavigate={closeMega}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
         {open && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
@@ -130,7 +212,7 @@ export default function Navbar() {
             transition={{ duration: 0.35, ease: "easeInOut" }}
             className="lg:hidden overflow-hidden bg-navy-gradient border-t border-lime/20 shadow-navy"
           >
-            <div className="flex flex-col gap-1 px-6 py-6">
+            <div className="flex max-h-[calc(100vh-72px)] flex-col gap-1 overflow-y-auto px-6 py-6">
               {links.map((l, i) => (
                 <motion.div
                   key={l.to}
@@ -138,6 +220,61 @@ export default function Navbar() {
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: i * 0.06 }}
                 >
+                  {l.mega ? (
+                    <div className="border-b border-white/10">
+                      <button
+                        type="button"
+                        onClick={() => setMobileCalcOpen((v) => !v)}
+                        aria-expanded={mobileCalcOpen}
+                        className="flex w-full items-center justify-between py-3 font-display text-2xl text-paper"
+                      >
+                        {l.label}
+                        <FiChevronDown
+                          size={22}
+                          className={`text-lime transition-transform duration-300 ${mobileCalcOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {mobileCalcOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="space-y-5 pb-5 pt-1">
+                              <Link
+                                to={CALCULATORS_PATH}
+                                className="inline-flex rounded-full bg-gold-gradient px-4 py-2 text-sm font-semibold text-ink"
+                              >
+                                View all calculators
+                              </Link>
+                              {calculatorCategories.map((cat) => (
+                                <div key={cat.id}>
+                                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-lime">
+                                    {cat.label}
+                                  </p>
+                                  <ul className="space-y-0.5">
+                                    {calculatorsInCategory(cat.id).map((c) => (
+                                      <li key={c.slug}>
+                                        <Link
+                                          to={calculatorPath(c.slug)}
+                                          className="block py-1.5 text-[15px] text-paper/85 hover:text-lime"
+                                        >
+                                          {c.name}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  ) : (
                   <NavLink
                     to={l.to}
                     className={({ isActive }) =>
@@ -148,6 +285,7 @@ export default function Navbar() {
                   >
                     {l.label}
                   </NavLink>
+                  )}
                 </motion.div>
               ))}
               {/* <a

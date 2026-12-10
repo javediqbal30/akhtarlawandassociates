@@ -129,6 +129,39 @@ export function itemListSchema(services) {
   };
 }
 
+// A free, browser-based calculator page.
+export function calculatorSchema({ name, description, path }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    description,
+    url: absoluteUrl(path),
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
+    provider: { "@id": SITE_URL + "/#organization" },
+  };
+}
+
+export function calculatorListSchema(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Pakistan tax calculators",
+    numberOfItems: items.length,
+    itemListElement: items.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      url: absoluteUrl(c.path),
+    })),
+  };
+}
+
 export function blogSchema(posts) {
   return {
     "@context": "https://schema.org",

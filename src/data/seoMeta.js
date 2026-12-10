@@ -28,6 +28,11 @@ export const pageSeo = {
     description:
       "Income tax returns, sales tax, FBR notice replies, business and SECP registration, trademark and tax litigation, each filed personally by Advocate Jawad.",
   },
+  calculators: {
+    title: "Free Tax Calculators Pakistan 2026-27 | Akhtar Law",
+    description:
+      "33 free tax calculators for Pakistan updated for the Finance Act 2026: salary, business, property, freelancer, sales tax, withholding and filer savings.",
+  },
   insights: {
     title: "FBR Deadlines, Tax Notices & Filing Tips | Akhtar Law",
     description:

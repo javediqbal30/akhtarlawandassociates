@@ -3,6 +3,7 @@
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { calculators, CALCULATORS_PATH } from "../src/data/calculators/index.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SITE_URL = (process.env.VITE_SITE_URL || "https://akhtarlawandassociates.com").replace(
@@ -56,12 +57,18 @@ const routes = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/about", priority: "0.8", changefreq: "monthly" },
   { path: "/services", priority: "0.9", changefreq: "monthly" },
+  { path: CALCULATORS_PATH, priority: "0.9", changefreq: "monthly" },
   { path: "/insights", priority: "0.6", changefreq: "weekly" },
   { path: "/blog", priority: "0.8", changefreq: "daily" },
   { path: "/contact", priority: "0.5", changefreq: "yearly" },
   ...serviceIds.map((id) => ({
     path: `/services/${id}`,
     priority: "0.7",
+    changefreq: "monthly",
+  })),
+  ...calculators.map((c) => ({
+    path: `${CALCULATORS_PATH}/${c.slug}`,
+    priority: "0.8",
     changefreq: "monthly",
   })),
   ...posts.map((p) => ({

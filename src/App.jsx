@@ -20,6 +20,14 @@ import FloatingWhatsApp from "./components/FloatingWhatsApp";
 // The Sanity Studio is large, so it is split into its own chunk and only
 // downloaded when someone opens /studio.
 const StudioPage = lazy(() => import("./pages/Studio"));
+
+// Calculator formulas and content are only downloaded when a calculator page opens.
+const CalculatorsPage = lazy(() => import("./pages/Calculators"));
+const CalculatorPage = lazy(() => import("./pages/CalculatorPage"));
+
+function PageLoading() {
+  return <div className="min-h-screen bg-brand-top" aria-busy="true" />;
+}
 function PageWrapper({ children }) {
   return (
     <motion.div
@@ -67,6 +75,26 @@ function AnimatedRoutes() {
           element={
             <PageWrapper>
               <ServiceDetail />
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/tax-calculators"
+          element={
+            <PageWrapper>
+              <Suspense fallback={<PageLoading />}>
+                <CalculatorsPage />
+              </Suspense>
+            </PageWrapper>
+          }
+        />
+        <Route
+          path="/tax-calculators/:slug"
+          element={
+            <PageWrapper>
+              <Suspense fallback={<PageLoading />}>
+                <CalculatorPage />
+              </Suspense>
             </PageWrapper>
           }
         />
